@@ -1,4 +1,4 @@
-
+from pathlib import Path
 from collections import Counter
 
 LOG_FILE = "logs/application.log"
@@ -43,6 +43,8 @@ def analyze_logs():
         report_content = "\n".join(report)
 
         print(report_content)
+
+        Path(REPORT_FILE).parent.mkdir(parents=True, exist_ok=True)
 
         with open(REPORT_FILE, "w") as file:
             file.write(report_content)
